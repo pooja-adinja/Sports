@@ -27,23 +27,23 @@ export default function AdminDashboard() {
       const headers = { Authorization: `Bearer ${token}` };
 
       // Fetch Stats
-      let res = await fetch('http://localhost:5000/api/admin/stats', { headers });
+      let res = await fetch('https://13.51.161.117:5000/api/admin/stats', { headers });
       if (res.ok) setStats(await res.json());
 
       // Fetch Users (using existing route)
-      res = await fetch('http://localhost:5000/api/users', { headers });
+      res = await fetch('https://13.51.161.117:5000/api/users', { headers });
       if (res.ok) setUsers(await res.json());
 
       // Fetch Communities
-      res = await fetch('http://localhost:5000/api/admin/communities', { headers });
+      res = await fetch('https://13.51.161.117:5000/api/admin/communities', { headers });
       if (res.ok) setCommunities(await res.json());
 
       // Fetch Games
-      res = await fetch('http://localhost:5000/api/admin/games', { headers });
+      res = await fetch('https://13.51.161.117:5000/api/admin/games', { headers });
       if (res.ok) setGames(await res.json());
 
       // Fetch Reports
-      res = await fetch('http://localhost:5000/api/admin/reports', { headers });
+      res = await fetch('https://13.51.161.117:5000/api/admin/reports', { headers });
       if (res.ok) setReports(await res.json());
 
     } catch (err) {
@@ -58,7 +58,7 @@ export default function AdminDashboard() {
   const handleDeleteUser = async (id) => {
     if (!confirm('Are you sure you want to delete this user?')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/users/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${getToken()}` } });
+      const res = await fetch(`https://13.51.161.117:5000/api/admin/users/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${getToken()}` } });
       if (res.ok) {
         showNotification('User deleted');
         fetchData();
@@ -68,7 +68,7 @@ export default function AdminDashboard() {
 
   const handleVerifyCommunity = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/communities/${id}/verify`, { method: 'PUT', headers: { Authorization: `Bearer ${getToken()}` } });
+      const res = await fetch(`https://13.51.161.117:5000/api/admin/communities/${id}/verify`, { method: 'PUT', headers: { Authorization: `Bearer ${getToken()}` } });
       if (res.ok) {
         showNotification('Community verified');
         fetchData();
@@ -80,7 +80,7 @@ export default function AdminDashboard() {
     e.preventDefault();
     if (!newGameName) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/games`, { 
+      const res = await fetch(`https://13.51.161.117:5000/api/admin/games`, { 
         method: 'POST', 
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
         body: JSON.stringify({ name: newGameName })
@@ -95,7 +95,7 @@ export default function AdminDashboard() {
 
   const handleDeleteGame = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/games/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${getToken()}` } });
+      const res = await fetch(`https://13.51.161.117:5000/api/admin/games/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${getToken()}` } });
       if (res.ok) {
         showNotification('Game removed');
         fetchData();
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
 
   const handleResolveReport = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/reports/${id}/resolve`, { method: 'PUT', headers: { Authorization: `Bearer ${getToken()}` } });
+      const res = await fetch(`https://13.51.161.117:5000/api/admin/reports/${id}/resolve`, { method: 'PUT', headers: { Authorization: `Bearer ${getToken()}` } });
       if (res.ok) {
         showNotification('Report marked as resolved');
         fetchData();

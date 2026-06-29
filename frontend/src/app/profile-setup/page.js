@@ -41,7 +41,7 @@ export default function ProfileSetup() {
     let data;
 
     try {
-      res = await fetch('http://localhost:5000/api/users/profile', {
+      res = await fetch('https://13.51.161.117:5000/api/users/profile', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

@@ -33,7 +33,7 @@ export default function Dashboard() {
       const token = getToken();
       if (!token) return;
 
-      const res = await fetch('http://localhost:5000/api/play-requests', {
+      const res = await fetch('https://13.51.161.117:5000/api/play-requests', {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -63,7 +63,7 @@ export default function Dashboard() {
         setRequests(withCoords);
       }
 
-      const notifRes = await fetch('http://localhost:5000/api/notifications', {
+      const notifRes = await fetch('https://13.51.161.117:5000/api/notifications', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (notifRes.ok) {
@@ -134,7 +134,7 @@ export default function Dashboard() {
   const handlePostRequest = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`http://localhost:5000/api/play-requests`, {
+      const res = await fetch(`https://13.51.161.117:5000/api/play-requests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
         body: JSON.stringify(formData)
@@ -150,7 +150,7 @@ export default function Dashboard() {
 
   const handleJoinRequest = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/play-requests/${id}/join`, {
+      const res = await fetch(`https://13.51.161.117:5000/api/play-requests/${id}/join`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${getToken()}` }
       });
@@ -181,7 +181,7 @@ export default function Dashboard() {
               setShowNotificationsMenu(!showNotificationsMenu);
               if (!showNotificationsMenu && notificationsData.some(n => !n.isRead)) {
                 try {
-                  await fetch('http://localhost:5000/api/notifications/read', { method: 'PUT', headers: { Authorization: `Bearer ${getToken()}` } });
+                  await fetch('https://13.51.161.117:5000/api/notifications/read', { method: 'PUT', headers: { Authorization: `Bearer ${getToken()}` } });
                   setNotificationsData(notificationsData.map(n => ({ ...n, isRead: true })));
                 } catch (e) {}
               }

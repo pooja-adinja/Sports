@@ -10,7 +10,7 @@ The application is composed of two parts: a **Next.js Frontend** and a **Node.js
    ```powershell
    .\start-app.ps1
    ```
-This will open two new terminal windows—one running the backend API on port `5000` and one running the frontend on port `3000`. You can then visit `http://localhost:3000` in your browser.
+This will open two new terminal windows—one running the backend API on port `5000` and one running the frontend on port `3000`. You can then visit `https://13.51.161.117:3000` in your browser.
 
 ---
 

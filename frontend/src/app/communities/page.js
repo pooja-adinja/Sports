@@ -25,7 +25,7 @@ export default function Communities() {
       const payload = JSON.parse(atob(token.split('.')[1]));
       setCurrentUserId(payload.id);
 
-      const res = await fetch('http://localhost:5000/api/communities', {
+      const res = await fetch('https://13.51.161.117:5000/api/communities', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) setCommunities(await res.json());
@@ -36,7 +36,7 @@ export default function Communities() {
 
   const handleJoin = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/communities/${id}/join`, {
+      const res = await fetch(`https://13.51.161.117:5000/api/communities/${id}/join`, {
         method: 'PUT',
         headers: { Authorization: `Bearer ${getToken()}` }
       });
@@ -50,7 +50,7 @@ export default function Communities() {
   const handleCreate = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`http://localhost:5000/api/communities`, {
+      const res = await fetch(`https://13.51.161.117:5000/api/communities`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
         body: JSON.stringify(formData)
@@ -67,7 +67,7 @@ export default function Communities() {
   const handleRemoveMember = async (communityId, userId) => {
     if (!confirm('Remove this member?')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/communities/${communityId}/members/${userId}`, {
+      const res = await fetch(`https://13.51.161.117:5000/api/communities/${communityId}/members/${userId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${getToken()}` }
       });
